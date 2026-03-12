@@ -4,7 +4,7 @@ from tabulate import tabulate
 def classer_etudiants(etudiants: dict):
 
     if not etudiants:
-        print("\n  Aucun étudiant enregistré.\n")
+        print("\n  Aucun etudiant enregistre\n")
         return
 
     etus = [etu for _, etu in etudiants.items()]
@@ -15,8 +15,8 @@ def classer_etudiants(etudiants: dict):
         data.append({
             "Rang":     rank,
             "Nom":      etu.nom,
-            "Prénom":   etu.prenom,
-            "Filière":  etu.filiere,
+            "Prenom":   etu.prenom,
+            "Filiere":  etu.filiere,
             "Niveau":   etu.niveau,
             "Moyenne":  f"{etu.avg():.2f}",
         })
@@ -29,7 +29,7 @@ def classer_etudiants(etudiants: dict):
 def afficher_statistiques(etudiants: dict):
 
     if not etudiants:
-        print("\n   Aucun étudiant enregistré.\n")
+        print("\n   Aucun etudiant enregistre\n")
         return
 
     averages = [etu.avg() for _, etu in etudiants.items()]
@@ -41,8 +41,8 @@ def afficher_statistiques(etudiants: dict):
     moins_bon = min(etudiants.values(), key=lambda e: e.avg())
 
     stats = [
-        ["Nombre d'étudiants",  len(etudiants)],
-        ["Moyenne générale",    f"{moyenne_generale:.2f}"],
+        ["Nombre d etudiants",  len(etudiants)],
+        ["Moyenne generale",    f"{moyenne_generale:.2f}"],
         ["Meilleure moyenne",   f"{meilleure_moyenne:.2f}  ({meilleur.nom} {meilleur.prenom})"],
         ["Pire moyenne",        f"{pire_moyenne:.2f}  ({moins_bon.nom} {moins_bon.prenom})"],
     ]

@@ -13,14 +13,14 @@ etudiants = dict()
 
 
 def ajouter_etudiant():
-    print("\n── Ajouter un étudiant ──")
+    print("\n── Ajouter un etudiant ──")
     nom     = saisir_chaine("Entrer le nom    : ")
-    prenom  = saisir_chaine("Entrer le prénom : ")
-    age     = saisir_int("Entrer l'âge     : ", min_val=1, max_val=120)
-    filiere = saisir_chaine("Entrer la filière: ")
+    prenom  = saisir_chaine("Entrer le prenom : ")
+    age     = saisir_int("Entrer l'age     : ", min_val=1, max_val=120)
+    filiere = saisir_chaine("Entrer la filiere: ")
     niveau  = saisir_chaine("Entrer le niveau : ")
 
-    print("Informations supplémentaires (ex: Email:a@b.com, Ville:Rabat) — laisser vide pour ignorer :")
+    print("Informations supplementaires (ex: Email:a@b.com, Ville:Rabat) — laisser vide pour ignorer :")
     optionel = input("> ").strip()
 
     entries = {}
@@ -34,15 +34,15 @@ def ajouter_etudiant():
 
     new_id = max(etudiants.keys(), default=-1) + 1  
     etudiants[new_id] = etudiant
-    print(f"\n  ✔ Étudiant ajouté avec l'ID {new_id}.\n")
+    print(f"\n   Étudiant ajouté avec l'ID {new_id}.\n")
 
 
 def afficher_tous():
     print("\n── Liste des étudiants ──")
 
     if not etudiants:
-        print("  ⚠ Aucun étudiant enregistré.")
-        print("  Utilisez l'option 1 pour ajouter des étudiants.\n")
+        print("  Aucun étudiant enregistré.")
+        print("  Utilisez loption 1 pour ajouter des etudiants.\n")
         return
 
 
@@ -51,9 +51,9 @@ def afficher_tous():
         data.append({
             "ID":       id_,
             "Nom":      stu.nom,
-            "Prénom":   stu.prenom,
-            "Âge":      stu.age,
-            "Filière":  stu.filiere,
+            "Prenom":   stu.prenom,
+            "Age":      stu.age,
+            "Filiere":  stu.filiere,
             "Niveau":   stu.niveau,
             "Moyenne":  f"{stu.avg():.2f}",
         })
@@ -65,36 +65,36 @@ def afficher_tous():
 
 def ajouter_notes():
     print("\n── Ajouter des notes ──")
-    et_id = saisir_int("Entrez l'ID de l'étudiant : ")
+    et_id = saisir_int("Entrez l'ID de l'etudiant : ")
     etu   = etudiants.get(et_id)
 
     if etu is None:
-        print("  ID invalide.\n")
+        print("  ID invalide\n")
         return
 
-    n = saisir_int("Entrez le nombre de modules : ", min_val=1)
+    n = saisir_int("Entrez le nombre de modules  ", min_val=1)
     for i in range(n):
         note = saisir_float(f"  Note module [{i + 1}] : ", min_val=0.0, max_val=20.0)
         etu.notes.append(note)
 
-    print(f"\n  ✔ {n} note ajoutée. Moyenne actuelle : {etu.avg():.2f}\n")
+    print(f"\n   {n} note ajoutee moyenne actuelle : {etu.avg():.2f}\n")
 
 
 def rechercher_etudiant():
-    print("\n── Rechercher un étudiant ──")
-    et_id = saisir_int("Entrez l'ID de l'étudiant : ")
+    print("\n── Rechercher un etudiant ──")
+    et_id = saisir_int("Entrez l'ID de letudiant : ")
     etu   = etudiants.get(et_id)
 
     if etu is None:
-        print("   ID invalide.\n")
+        print("   ID invalide\n")
         return
 
     rows = [
         ["ID",       et_id],
         ["Nom",      etu.nom],
-        ["Prénom",   etu.prenom],
-        ["Âge",      etu.age],
-        ["Filière",  etu.filiere],
+        ["Prenom",   etu.prenom],
+        ["Age",      etu.age],
+        ["Filiere",  etu.filiere],
         ["Niveau",   etu.niveau],
         ["Moyenne",  f"{etu.avg():.2f}"],
     ]
@@ -110,8 +110,8 @@ def rechercher_etudiant():
 
 
 def supprimer_etudiant():
-    print("\n── Supprimer un étudiant ──")
-    et_id = saisir_int("Entrez l'ID de l'étudiant : ")
+    print("\n Supprimer un etudiant ")
+    et_id = saisir_int("Entrez l'ID de l'etudiant : ")
     etu   = etudiants.get(et_id)
 
     if etu is None:
@@ -121,32 +121,30 @@ def supprimer_etudiant():
     confirm = input(f"  Confirmer la suppression de {etu.nom} {etu.prenom} ? (o/n) : ").strip().lower()
     if confirm == 'o':
         etudiants.pop(et_id)
-        print(f"  Étudiant {etu.nom} {etu.prenom} supprimé.\n")
+        print(f"  Étudiant {etu.nom} {etu.prenom} supprime.\n")
     else:
-        print("  Suppression annulée.\n")
+        print("  Suppression annulee\n")
 
 
-# ──────────────────────────────────────────────
-#  MENU PRINCIPAL
-# ──────────────────────────────────────────────
+
 
 MENU = [
-    ("1", "Ajouter un étudiant"),
+    ("1", "Ajouter un etudiant"),
     ("2", "Ajouter des notes"),
-    ("3", "Afficher tous les étudiants"),
-    ("4", "Rechercher un étudiant"),
+    ("3", "Afficher tous les etudiants"),
+    ("4", "Rechercher un etudiant"),
     ("5", "Afficher les statistiques"),
-    ("6", "Classer les étudiants par moyenne"),
-    ("7", "Supprimer un étudiant"),
+    ("6", "Classer les etudiants par moyenne"),
+    ("7", "Supprimer un etudiant"),
     ("8", "Quitter"),
-    ("9", "Effacer l'écran"),
+    ("9", "Effacer lecran"),
 ]
 
 
 def start():
     while True:
         print("\n" + "=" * 40)
-        print("      GESTION DES ÉTUDIANTS — ENSA")
+        print("      GESTION DES ÉTUDIANTS")
         print("=" * 40)
         for code, label in MENU:
             print(f"  {code}. {label}")
@@ -155,7 +153,7 @@ def start():
         response = input(">>>> ").strip()
 
         if not response.isdigit():
-            print("   Veuillez entrer un numéro valide.\n")
+            print("   Veuillez entrer un numero valide\n")
             continue
 
         match int(response):
@@ -167,7 +165,7 @@ def start():
             case 6: classer_etudiants(etudiants=etudiants)
             case 7: supprimer_etudiant()
             case 8:
-                print("  Au revoir !\n")
+                print("  Au revoir \n")
                 exit(0)
             case 9: clear_screen()
             case _: print("   Option invalide.\n")

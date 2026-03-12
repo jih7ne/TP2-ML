@@ -14,14 +14,14 @@ def saisir_int(message: str, min_val: int = None, max_val: int = None) -> int:
         try:
             val = int(input(message))
             if min_val is not None and val < min_val:
-                print(f"   Valeur trop petite. Minimum autorisé : {min_val}")
+                print(f"   valeur trop petite minimum autorise : {min_val}")
                 continue
             if max_val is not None and val > max_val:
-                print(f"  valeur trop grande. Maximum autorisé : {max_val}")
+                print(f"  valeur trop grande maximum autorise  {max_val}")
                 continue
             return val
         except ValueError:
-            print("  Entrée invalide. Veuillez saisir un nombre entier.")
+            print("  Entree invalide veuillez saisir un nombre entier")
 
 
 def saisir_float(message: str, min_val: float = None, max_val: float = None) -> float:
@@ -30,14 +30,14 @@ def saisir_float(message: str, min_val: float = None, max_val: float = None) -> 
         try:
             val = float(input(message))
             if min_val is not None and val < min_val:
-                print(f"  Valeur trop petite. Minimum autorisé : {min_val}")
+                print(f"  valeur trop petite minimum autorise  {min_val}")
                 continue
             if max_val is not None and val > max_val:
-                print(f"  valeur trop grande. Maximum autorisé : {max_val}")
+                print(f"  valeur trop grande maximum autorise  {max_val}")
                 continue
             return val
         except ValueError:
-            print("  Entrée invalide. Veuillez saisir un nombre décimal.")
+            print("  Entree invalide veuillez saisir un nombre decimal")
 
 
 def saisir_chaine(message: str, min_len: int = 1) -> str:
@@ -45,6 +45,6 @@ def saisir_chaine(message: str, min_len: int = 1) -> str:
     while True:
         val = input(message).strip()
         if len(val) < min_len:
-            print(f"   La saisie ne peut pas être vide.")
+            print(f"   la saisie ne peut pas etre vide")
             continue
         return val
